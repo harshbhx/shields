@@ -1,0 +1,16 @@
+name: Fork CI
+on:
+  push:
+    branches: ['ci/**']
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Route conflict tests
+        run: npx cross-env TZ=UTC NODE_CONFIG_ENV=test mocha "core/route-conflicts/*.spec.js"
+      - name: Core tests
+        run: npm run test:core
+      - name: Lint
+        run: npx eslint core/route-conflicts && npx prettier --check core/route-conflicts doc/TUTORIAL.md
