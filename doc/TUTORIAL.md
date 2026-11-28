@@ -110,6 +110,7 @@ Description of the code:
    - `base` defines the first part of the URL that doesn't change, e.g. `/example/`.
    - `pattern` defines the variable part of the route, everything that comes after `/example/`. It can include any number of named parameters. These are converted into regular expressions by [`path-to-regexp`][path-to-regexp]. Because a service instance won't be created until it's time to handle a request, the route and other metadata must be obtained by examining the classes themselves. [That's why they're marked `static`.][static]
    - See [designing badge URLs](./badge-urls.md) for additional naming and URL conventions.
+   - The shields.io website is served from the same domain, so a `base` can't start with the name of a frontend page such as `docs`, `blog`, `badges` or `community`. `npm run test:core` fails if a route and a frontend page collide.
    - `routeEnum` (optional): an array of strings that defines the allowed values for the first named parameter in `pattern`.
      - Only the first named parameter is validated by `routeEnum`.
      - Example: for `pattern: ':type/:user/:repo'`, set `static routeEnum = ['dt', 'dm', 'dd']`; the incoming `type` value is validated against that array.
